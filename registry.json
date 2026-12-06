@@ -1,0 +1,70 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "holofin-fraud-ui",
+  "homepage": "https://holofin.ai",
+  "items": [
+    {
+      "name": "fraud-core",
+      "type": "registry:lib",
+      "title": "Holofin Fraud Core",
+      "description": "TypeScript types, canvas heatmap renderer, text diffing, page indexing, safe markdown parser, and EN/FR strings for Holofin Fraud API v1.1.",
+      "author": "Holofin <https://holofin.ai>",
+      "files": [
+        { "source": "packages/core/src/types.ts", "target": "components/holofin-fraud/lib/types.ts", "type": "registry:lib" },
+        { "source": "packages/core/src/heatmap.ts", "target": "components/holofin-fraud/lib/heatmap.ts", "type": "registry:lib" },
+        { "source": "packages/core/src/diff.ts", "target": "components/holofin-fraud/lib/diff.ts", "type": "registry:lib" },
+        { "source": "packages/core/src/markdown.ts", "target": "components/holofin-fraud/lib/markdown.ts", "type": "registry:lib" },
+        { "source": "packages/core/src/i18n.ts", "target": "components/holofin-fraud/lib/i18n.ts", "type": "registry:lib" },
+        { "source": "packages/core/src/index-analysis.ts", "target": "components/holofin-fraud/lib/index-analysis.ts", "type": "registry:lib" },
+        { "source": "packages/core/src/index.ts", "target": "components/holofin-fraud/lib/index.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "fraud-overlay",
+      "type": "registry:component",
+      "title": "Holofin Fraud Overlay",
+      "description": "Viewer-agnostic normalized region boxes, canvas heatmaps, Bezier connector, and React context for custom document viewers.",
+      "author": "Holofin <https://holofin.ai>",
+      "include": ["fraud-core"],
+      "files": [
+        { "source": "packages/react/src/context.tsx", "target": "components/holofin-fraud/context.tsx", "type": "registry:component" },
+        { "source": "packages/react/src/components/FraudOverlayLayer.tsx", "target": "components/holofin-fraud/components/FraudOverlayLayer.tsx", "type": "registry:component" },
+        { "source": "packages/react/src/components/BezierConnector.tsx", "target": "components/holofin-fraud/components/BezierConnector.tsx", "type": "registry:component" },
+        { "source": "packages/react/src/styles.css", "target": "components/holofin-fraud/styles.css", "type": "registry:file" }
+      ]
+    },
+    {
+      "name": "fraud-viewer",
+      "type": "registry:component",
+      "title": "Holofin Fraud Document Viewer",
+      "description": "Batteries-included PDF.js and image viewer with HiDPI page thumbnails, fit-width zoom, drag-to-pan, fullscreen, and forensic overlays.",
+      "author": "Holofin <https://holofin.ai>",
+      "dependencies": ["pdfjs-dist"],
+      "include": ["fraud-overlay"],
+      "files": [
+        { "source": "packages/react/src/components/Icons.tsx", "target": "components/holofin-fraud/components/Icons.tsx", "type": "registry:component" },
+        { "source": "packages/react/src/components/FraudDocumentViewer.tsx", "target": "components/holofin-fraud/components/FraudDocumentViewer.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "fraud-report",
+      "type": "registry:block",
+      "title": "Holofin Fraud Report",
+      "description": "Complete drop-in forensic fraud review surface with resizable split pane, curved Bezier connectors, risk gauge, findings, recovered diffs, check groups, metadata & XMP timeline, and PDF viewer.",
+      "author": "Holofin <https://holofin.ai>",
+      "dependencies": ["pdfjs-dist"],
+      "include": ["fraud-viewer"],
+      "files": [
+        { "source": "packages/react/src/components/SafeMarkdown.tsx", "target": "components/holofin-fraud/components/SafeMarkdown.tsx", "type": "registry:component" },
+        { "source": "packages/react/src/components/RiskGaugeDial.tsx", "target": "components/holofin-fraud/components/RiskGaugeDial.tsx", "type": "registry:component" },
+        { "source": "packages/react/src/components/FraudVerdictHeader.tsx", "target": "components/holofin-fraud/components/FraudVerdictHeader.tsx", "type": "registry:component" },
+        { "source": "packages/react/src/components/FraudFindingsList.tsx", "target": "components/holofin-fraud/components/FraudFindingsList.tsx", "type": "registry:component" },
+        { "source": "packages/react/src/components/FraudRecoveredChanges.tsx", "target": "components/holofin-fraud/components/FraudRecoveredChanges.tsx", "type": "registry:component" },
+        { "source": "packages/react/src/components/FraudCheckGroups.tsx", "target": "components/holofin-fraud/components/FraudCheckGroups.tsx", "type": "registry:component" },
+        { "source": "packages/react/src/components/FraudMetadataPanel.tsx", "target": "components/holofin-fraud/components/FraudMetadataPanel.tsx", "type": "registry:component" },
+        { "source": "packages/react/src/components/FraudReportView.tsx", "target": "components/holofin-fraud/components/FraudReportView.tsx", "type": "registry:component" },
+        { "source": "packages/react/src/index.ts", "target": "components/holofin-fraud/index.ts", "type": "registry:component" }
+      ]
+    }
+  ]
+}

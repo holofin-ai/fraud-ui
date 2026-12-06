@@ -1,0 +1,22 @@
+{
+  "name": "holofin-fraud-ui",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@11.5.1",
+  "description": "Open-source React components and TypeScript core for embedding Holofin Fraud Analysis views.",
+  "scripts": {
+    "build": "pnpm --filter @holofin/fraud-core build && pnpm --filter @holofin/fraud-react build && pnpm registry:build && pnpm --filter @holofin/fraud-playground build",
+    "registry:build": "node scripts/build-registry.mjs",
+    "registry:validate": "node scripts/build-registry.mjs --validate",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "dev": "pnpm --filter @holofin/fraud-playground dev",
+    "preview": "pnpm --filter @holofin/fraud-playground preview"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  }
+}
