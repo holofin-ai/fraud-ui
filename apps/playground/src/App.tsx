@@ -137,7 +137,7 @@ export function App() {
             className="pg-btn pg-btn-accent"
             onClick={() => setShowInstall(true)}
           >
-            shadcn / npm
+            Install · shadcn
           </button>
           <button
             type="button"
@@ -230,9 +230,9 @@ export function App() {
           <div className="pg-modal" onClick={(e) => e.stopPropagation()}>
             <div className="pg-modal-head">
               <div>
-                <h2 className="pg-modal-title">Install via shadcn registry or npm</h2>
+                <h2 className="pg-modal-title">Install Holofin Fraud UI</h2>
                 <p className="pg-modal-sub">
-                  Zero API keys in the browser — copy source into your repo with shadcn or install the npm package.
+                  Zero API keys in the browser — copy editable React + TypeScript source straight into your repo via shadcn.
                 </p>
               </div>
               <button
@@ -299,14 +299,16 @@ npx shadcn@latest add @holofin/fraud-overlay`}</pre>
             </div>
 
             <div className="pg-modal-section">
-              <h3>3. Or install from npm</h3>
+              <h3>3. Or clone the workspace repo</h3>
               <div className="pg-code-row">
-                <code>pnpm add @holofin/fraud-react</code>
+                <code>git clone https://github.com/holofin-ai/fraud-ui.git</code>
                 <button
                   type="button"
                   className="pg-copy-mini"
                   onClick={() => {
-                    navigator.clipboard?.writeText("pnpm add @holofin/fraud-react");
+                    navigator.clipboard?.writeText(
+                      "git clone https://github.com/holofin-ai/fraud-ui.git",
+                    );
                     setCopiedCmd("npm");
                     setTimeout(() => setCopiedCmd(null), 1500);
                   }}

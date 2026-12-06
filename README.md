@@ -58,10 +58,13 @@ Available registry items:
 | `@holofin/fraud-overlay` | `registry:component` | Viewer-agnostic `<FraudOverlayLayer />` + `<FraudReportProvider />` for BYO PDF viewers |
 | `@holofin/fraud-core` | `registry:lib` | Zero-React TypeScript types, canvas heatmap renderer, text diffing, page indexing, EN/FR strings |
 
-### Option B — Workspace / npm packages
+### Option B — Build from source (monorepo workspaces)
+
+> `@holofin/fraud-react` and `@holofin/fraud-core` are MIT-licensed workspace packages in this repo (use **Option A — shadcn CLI** above for instant installation today).
 
 ```bash
-pnpm add @holofin/fraud-react
+git clone https://github.com/holofin-ai/fraud-ui.git
+cd fraud-ui && pnpm install && pnpm build
 ```
 
 ---
